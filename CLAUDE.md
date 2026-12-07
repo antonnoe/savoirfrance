@@ -3,13 +3,17 @@
 Repo: savoirfrance
 
 ## Wat dit is
-De website voor savoirfrance.fr, met een startpagina en daarnaast de zelfstandige presentatie "Hoe werkt Café Claude?" onder /cafe-claude (bronnen: README.md, docs/cafe-claude-showcase.md).
+De website voor savoirfrance.fr, met een startpagina, de pagina's /depot, /tableau-de-bord en /cadeaux en daarnaast de zelfstandige presentatie "Hoe werkt Café Claude?" onder /cafe-claude (bronnen: README.md, docs/cafe-claude-showcase.md).
 
 ## Live adres
 https://savoirfrance.fr (README.md). De presentatie staat op https://savoirfrance.fr/cafe-claude/ (docs/cafe-claude-showcase.md).
 
 ## Opbouw
-- app/: layout.tsx, page.tsx en globals.css (Next.js App Router, één pagina).
+- app/: layout.tsx, page.tsx, concept.css en globals.css (Next.js App Router).
+- app/lib/lang.tsx: gedeelde taalkeuze FR/NL/EN (localStorage, sleutel sf-lang, met try/catch), de herbruikbare header SiteHeader en datum- en getalnotatie.
+- app/lib/depot.ts: tellers uit Peil, vertaaltabel voor domeinnamen en terugval op de laatst bekende cijfers. app/lib/tableau.ts: bereikbaarheid van de sites, aantal dozen, Peil-parameters.
+- app/depot (Le dépôt), app/tableau-de-bord (alleen lezen, zes panelen), app/cadeaux (iframe van de cadeaukast met terugvallink). Elke map heeft page.tsx (metadata, server) en een View (taal, client).
+- app/api/depot/route.ts: JSON van de depot-tellers (cache 1 uur). app/api/peil/route.ts: openbare Peil-export.
 - public/cafe-claude/: statische presentatie met index.html, styles.css, script.js en assets/ (screenshots).
 - docs/cafe-claude-showcase.md: uitleg over plaatsen en aanpassen van de presentatie.
 - .github/dependabot.yml: wekelijkse gebundelde patch- en minor-updates, major-upgrades van next worden genegeerd.
@@ -20,6 +24,9 @@ Next.js 16.2.6 (App Router, TypeScript) met React 19. Scripts: dev, build, start
 ## Externe diensten en namen van omgevingsvariabelen
 - Vercel (hosting).
 - Google Fonts (Mulish en Poppins, in de presentatie).
+- Peil: https://peil-nl-fr.vercel.app/vitrine-tellers.json (depot-tellers, cache 3600 s, geen cijfers verzonnen bij uitval); communitiesabroad.com/manifest (peil-stand.json en peil-zoek.json, via /api/peil).
+- Tooldozen: https://tooldozen.vercel.app/ (iframe op /cadeaux, hoogte via postMessage {bron:"tooldozen",type:"hoogte"}), sitemap.xml en de kast zelf voor het aantal dozen en premium (class "doos premium"; alleen getoond als het aantal klopt met de sitemap).
+- Bereikbaarheidscontrole (HEAD, daarna GET, 6 s, cache 10 minuten in het geheugen) van infofrankrijk.com, nederlanders.fr, cafeclaude.fr, infopoche.fr, dossierfrankrijk.nl en peil-nl-fr.vercel.app.
 - Verwijzingen vanuit de presentatie naar cafeclaude.fr en infofrankrijk.com.
 - Omgevingsvariabelen: geen in de code.
 
@@ -31,4 +38,7 @@ Vercel: een push naar main geeft een automatische deploy (README.md).
 - Bron docs/cafe-claude-showcase.md: vervang de abonnementslink in de laatste scène zodra de definitieve verkooppagina bekend is. Controleer de introductieprijs van 49 euro per jaar vóór publicatie buiten 2026. Opslaglimieten en voorwaarden komen op de juridische of abonnementspagina, niet in de presentatie.
 
 ## Laatst nagelopen
-Laatst nagelopen: 5 november 2026
+- Er staat geen contactadres in de repo: de knop "Parler de votre projet" op /depot gaat naar /#model. Vervang dit door een mailto: zodra Anton een adres kiest.
+- Op het tableau de bord staan geen persoonlijke Cockpit-functies en geen knoppen of schakelaars. Besluiten en gebruikersvragen hebben geen openbare bron en tonen alleen een uitlegzin.
+
+Laatst nagelopen: 7 december 2026

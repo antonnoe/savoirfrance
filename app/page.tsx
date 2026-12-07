@@ -3,11 +3,9 @@
 import { useEffect, useState } from 'react';
 import type { CSSProperties } from 'react';
 import './concept.css';
+import { SiteHeader, tr, useLang } from './lib/lang';
+import type { Triple } from './lib/lang';
 
-type Lang = 'fr' | 'nl' | 'en';
-type Triple = [string, string, string];
-const tr = (fr: string, nl: string, en: string): Triple => [fr,nl,en];
-const index: Record<Lang, number> = {fr:0,nl:1,en:2};
 const recipes = [
  {id:'tax',symbol:'◈',title:tr('Fiscalité locale','Lokale belastingen','Local taxation'),desc:tr('Comprendre les taxes liées à un bien et à sa commune.','Inzicht in belastingen rond een woning en gemeente.','Understand property-related taxes in a municipality.'),sources:'DGFiP · INSEE · PEIL',outputs:tr('Fiche fiscale · Comparateur · Simulateur','Belastingkaart · Vergelijker · Simulator','Tax card · Comparison · Calculator')},
  {id:'dvf',symbol:'↗',title:tr('Transactions DVF','Vastgoedtransacties DVF','Property transactions DVF'),desc:tr('Explorer les ventes enregistrées et les références locales.','Verken geregistreerde verkopen en lokale referenties.','Explore recorded sales and local benchmarks.'),sources:'DVF · DGFiP · INSEE',outputs:tr('Carte · Tableau · Historique','Kaart · Tabel · Historie','Map · Table · History')},
@@ -27,8 +25,7 @@ type Parameter = {id:string;name:string;nameFr:string|null;valueNl:string;status
 type Feed = {ok:true; origin:string; fetchedAt:string;version:string;releasedAt:string;referenceDate:string;total:number;established:number;rules:number;establishedRules:number;parameters:Parameter[];missingIds:string[]};
 const colors = ['#800000','#17465b','#28735d','#313746','#94602d'];
 export default function Home() {
- const [lang,setLang] = useState<Lang>('fr');
- const t = (v:Triple) => v[index[lang]];
+ const {lang,setLang,t} = useLang();
  const [active,setActive] = useState('tax');
  const [selected,setSelected] = useState<string[]>(['tax','dvf','risk']);
  const [brand,setBrand] = useState('#17465b');
@@ -43,7 +40,6 @@ export default function Home() {
  const [data,setData] = useState<Feed|null>(null);
  const [state,setState] = useState<'loading'|'ready'|'error'>('loading');
  const [refresh,setRefresh] = useState(0);
- useEffect(()=>{document.documentElement.lang=lang;},[lang]);
  useEffect(()=>{
    const controller = new AbortController();
    setState('loading'); setData(null);
@@ -64,7 +60,7 @@ export default function Home() {
  }
  const scrollToStudio=()=>document.getElementById('studio')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  return <main className="sf">
-  <header className="sf-head"><a className="sf-logo" href="#top"><b>savoir</b>france<span>.</span></a><nav aria-label={t(tr('Navigation','Navigatie','Navigation'))}><a href="#recipes">{t(tr('Recettes','Recepten','Recipes'))}</a><a href="#studio">Studio</a><a href="#quality">{t(tr('Confiance','Vertrouwen','Trust'))}</a><a href="#model">{t(tr('Modèle','Model','Model'))}</a></nav><div className="sf-langs">{(['fr','nl','en'] as Lang[]).map(l=><button key={l} aria-pressed={lang===l} onClick={()=>setLang(l)}>{l.toUpperCase()}</button>)}</div></header>
+  <SiteHeader lang={lang} setLang={setLang} active="home" />
   <div id="top" className="sf-wrap">
    <div className="sf-notice">{t(tr('CONCEPT · Démonstration, pas encore un service commercial','CONCEPT · Demonstratie, nog geen commerciële dienst','CONCEPT · Demonstration, not yet a commercial service'))}</div>
    <section className="sf-hero"><div><div className="sf-kicker">{t(tr('POUR LES TPE & PME','VOOR HET MKB','FOR SMALL & MEDIUM BUSINESSES'))}</div><h1>{t(tr('Votre métier.','Uw vak.','Your business.'))}<br/>{t(tr('Votre site.','Uw website.','Your website.'))}<br/><em>{t(tr('Notre technologie.','Onze technologie.','Our technology.'))}</em></h1><p>{t(tr('Ajoutez à votre site des fonctionnalités utiles à vos clients. Sans développer, héberger vos propres bases de données ni surveiller chaque source.','Voeg waardevolle functies toe aan uw website. Zonder te programmeren, eigen databases te beheren of elke databron te bewaken.','Add useful capabilities to your website without coding, hosting your own databases or monitoring each data source.'))}</p><div className="sf-actions"><a className="sf-btn" href="#recipes">{t(tr('Explorer les recettes','Ontdek de recepten','Explore the recipes'))} →</a><a className="sf-secondary" href="#studio">{t(tr('Essayer le studio','Probeer de studio','Try the studio'))}</a></div><div className="sf-micro">{t(tr('Le projet : composer gratuitement, payer pour publier et maintenir.','Het concept: gratis samenstellen, betalen voor publicatie en onderhoud.','The concept: compose for free, pay to publish and maintain.'))}</div></div>
