@@ -3,7 +3,7 @@
 Repo: savoirfrance
 
 ## Wat dit is
-De website voor savoirfrance.fr, met een startpagina, de pagina's /depot, /tableau-de-bord en /cadeaux en daarnaast de zelfstandige presentatie "Hoe werkt Café Claude?" onder /cafe-claude (bronnen: README.md, docs/cafe-claude-showcase.md).
+De website voor savoirfrance.fr, met een startpagina, de pagina's /depot, /tableau-de-bord, /cadeaux en /institutionnel en daarnaast de zelfstandige presentatie "Hoe werkt Café Claude?" onder /cafe-claude (bronnen: README.md, docs/cafe-claude-showcase.md).
 
 ## Live adres
 https://savoirfrance.fr (README.md). De presentatie staat op https://savoirfrance.fr/cafe-claude/ (docs/cafe-claude-showcase.md).
@@ -12,7 +12,7 @@ https://savoirfrance.fr (README.md). De presentatie staat op https://savoirfranc
 - app/: layout.tsx, page.tsx, concept.css en globals.css (Next.js App Router).
 - app/lib/lang.tsx: gedeelde taalkeuze FR/NL/EN (localStorage, sleutel sf-lang, met try/catch), de herbruikbare header SiteHeader en datum- en getalnotatie.
 - app/lib/depot.ts: tellers uit Peil, vertaaltabel voor domeinnamen en terugval op de laatst bekende cijfers. app/lib/tableau.ts: bereikbaarheid van de sites, aantal dozen, Peil-parameters.
-- app/depot (Le dépôt), app/tableau-de-bord (alleen lezen, zes panelen), app/cadeaux (iframe van de cadeaukast met terugvallink). Elke map heeft page.tsx (metadata, server) en een View (taal, client).
+- app/depot (Le dépôt), app/tableau-de-bord (alleen lezen, zes panelen), app/cadeaux (iframe van de cadeaukast met terugvallink), app/institutionnel (Le cadre institutionnel, drietalig; bronnen per kader als link, voorbeeldkaart met een recent politiek bericht uit nieuws.infofrankrijk.com/api/nieuws via app/lib/institutionnel.ts, terugval zonder verzonnen titel). Elke map heeft page.tsx (metadata, server) en een View (taal, client).
 - app/api/depot/route.ts: JSON van de depot-tellers (cache 1 uur). app/api/peil/route.ts: openbare Peil-export.
 - public/cafe-claude/: statische presentatie met index.html, styles.css, script.js en assets/ (screenshots).
 - docs/cafe-claude-showcase.md: uitleg over plaatsen en aanpassen van de presentatie.
@@ -29,6 +29,12 @@ Next.js 16.2.6 (App Router, TypeScript) met React 19. Scripts: dev, build, start
 - Bereikbaarheidscontrole (HEAD, daarna GET, 6 s, cache 10 minuten in het geheugen) van infofrankrijk.com, nederlanders.fr, cafeclaude.fr, infopoche.fr, dossierfrankrijk.nl en peil-nl-fr.vercel.app.
 - Verwijzingen vanuit de presentatie naar cafeclaude.fr en infofrankrijk.com.
 - Omgevingsvariabelen: geen in de code.
+
+## Besluiten institutionnel (opdrachtgever, 7 december 2026)
+- Naam: FR institutionnel, NL institutioneel, EN institutional; menu-item na Les cadeaux in SiteHeader.
+- Uitsluitend officiële bronnen (Frans, Europees, Nederlands; later VK en VS, beperkt tot wat migranten uit die landen raakt). A-politiek: alleen institutionele uitleg, geen stemadvies, geen scores, geen commentaar. Elke uitleg toont bron, datum en laatste controle. De bronlabels "sources à valider une par une" blijven staan tot gebruik en open data per bron zijn gevalideerd.
+- De vijf stappen "Comment une loi est adoptée" rusten op de Grondwet van 1958 (art. 10, 39, 42 tot 45, 61) en de fiche de synthèse n° 46 van de Assemblée nationale (14 mei 2025); vergelijk bij wijziging met die bronnen en met lib/kennis/wettotstandkoming.mjs in france-politique.
+- Legifrance en consilium.europa.eu geven 403 op automatische controles (botbescherming); wetten.overheid.nl was vanuit de bouwomgeving niet bereikbaar. Handmatig nalopen.
 
 ## Hoe het live gaat
 Vercel: een push naar main geeft een automatische deploy (README.md).

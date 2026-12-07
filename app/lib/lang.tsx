@@ -26,7 +26,7 @@ export function useLang() {
   return { lang, setLang, t };
 }
 
-export type ActivePage = 'home' | 'depot' | 'tableau' | 'cadeaux';
+export type ActivePage = 'home' | 'depot' | 'tableau' | 'cadeaux' | 'institutionnel';
 
 export function SiteHeader({ lang, setLang, active }: { lang: Lang; setLang: (l: Lang) => void; active: ActivePage }) {
   const t = (v: Triple) => v[langIndex[lang]];
@@ -42,6 +42,7 @@ export function SiteHeader({ lang, setLang, active }: { lang: Lang; setLang: (l:
       <a href="/depot" aria-current={cur('depot')}>{t(tr('Le dépôt', 'Het depot', 'The depot'))}</a>
       <a href="/tableau-de-bord" aria-current={cur('tableau')}>{t(tr('Tableau de bord', 'Dashboard', 'Dashboard'))}</a>
       <a href="/cadeaux" aria-current={cur('cadeaux')}>{t(tr('Les cadeaux', 'De cadeaus', 'The gifts'))}</a>
+      <a href="/institutionnel" aria-current={cur('institutionnel')}>{t(tr('Institutionnel', 'Institutioneel', 'Institutional'))}</a>
     </nav>
     <div className="sf-langs">{(['fr', 'nl', 'en'] as Lang[]).map(l => <button key={l} aria-pressed={lang === l} onClick={() => setLang(l)}>{l.toUpperCase()}</button>)}</div>
   </header>;

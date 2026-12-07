@@ -40,3 +40,13 @@ html:has(.sf) { scroll-behavior:smooth; }
 .sf-frame{width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;display:block;max-width:100%}
 @media(max-width:850px){.sf-page{padding-top:1.5rem}.sf-head nav{gap:.7rem 1rem}}
 @media(max-width:450px){.sf-stats{padding:1rem}.sf-row>b{max-width:55%}.sf-mini b{font-size:1.4rem}}
+/* Institutionnel */
+.sf-promises{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:.9rem}.sf-promises>div{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:1rem}.sf-promises b{font-size:.95rem}.sf-promises p{margin:.4rem 0 0;font-size:.88rem;line-height:1.55;color:#504b47}
+.sf-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.9rem}
+.sf-frame-card{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;min-width:0;overflow-wrap:anywhere}.sf-frame-card h3{margin:0;font-size:1.15rem}.sf-frame-card h3.sf-small-h{font-size:1.1rem;line-height:1.35}.sf-frame-card p{margin:0;font-size:.9rem;line-height:1.55;color:#504b47}
+.sf-badge{align-self:flex-start;padding:.1rem .55rem;border-radius:10px;background:#f0e5e3;color:var(--wine);font-size:.7rem;font-weight:700;line-height:1.6}
+.sf-frame-card ul{margin:0;padding:0;list-style:none;font-size:.9rem}.sf-frame-card li{padding:.4rem 0;border-bottom:1px solid #ece6e0;line-height:1.5}
+.sf-later{margin:0!important;padding:.75rem 1rem;border-radius:10px;background:var(--paper);border:1px dashed #c9c1b9;font-size:.9rem;line-height:1.55;color:#504b47}
+.sf-example{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;align-items:start}
+.sf-meta{font-size:.75rem;font-weight:700;color:var(--muted)}.sf-more{align-self:flex-start;font-weight:700;font-size:.88rem}
+.sf-steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.4rem}.sf-steps li{padding:.55rem .75rem;border-radius:8px;background:#f8f6f2;border:1px solid var(--line);font-size:.88rem;line-height:1.5;display:flex;flex-direction:column;gap:.15rem}.sf-steps li span{color:#504b47;font-size:.84rem}
