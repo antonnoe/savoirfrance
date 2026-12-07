@@ -30,7 +30,7 @@ export default function CadeauxView() {
           'De tools die al aan onze klanten zijn geleverd, in hun eigen doos. Precies dezelfde etalage als op Infofrankrijk.com.',
           'The tools already delivered to our clients, shown in their box. Exactly the same showcase as on Infofrankrijk.com.'))}</p>
       </div>
-      <iframe ref={frame} className="sf-frame" src={ORIGIN + '/'} title={t(tr('La vitrine des cadeaux d’Infofrankrijk', 'De cadeaukast van Infofrankrijk', 'The Infofrankrijk gift showcase'))} style={{ height }} loading="lazy" />
+      <iframe ref={frame} className="sf-frame" src={ORIGIN + '/embed/kast/'} title={t(tr('La vitrine des cadeaux d’Infofrankrijk', 'De cadeaukast van Infofrankrijk', 'The Infofrankrijk gift showcase'))} style={{ height }} loading="lazy" />
       <p className="sf-micro">{t(tr('Les boîtes restent en néerlandais : ce sont les outils livrés à ce client.', 'De dozen blijven in het Nederlands: het zijn de tools die aan deze klant zijn geleverd.', 'The boxes stay in Dutch: they are the tools delivered to this client.'))}</p>
       <p><a className="sf-secondary" href={ORIGIN + '/'} target="_blank" rel="noopener">{t(tr('Ouvrir la vitrine', 'Open de etalage', 'Open the showcase'))} ↗</a></p>
     </div>
